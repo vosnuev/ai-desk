@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI Desk MVP Architecture",
+    "output": "ai-desk-mvp-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "Ideas + approvals", "pos": [40, 300], "size": [140, 64] },
+    { "id": "ai-desk-ui", "type": "frontend", "label": "AI Desk UI", "sublabel": "Inbox / Projects / Rooms", "pos": [260, 300], "size": [170, 72], "tag": "MVP" },
+    { "id": "ai-desk-api", "type": "backend", "label": "AI Desk Core", "sublabel": "Context + workflow", "pos": [500, 300], "size": [170, 72], "tag": "MVP" },
+    { "id": "project-memory", "type": "database", "label": "Project Memory", "sublabel": "Projects / decisions / handoffs", "pos": [740, 300], "size": [180, 72], "tag": "Assumption" },
+    { "id": "github", "type": "external", "label": "GitHub", "sublabel": "Code source of truth", "pos": [980, 300], "size": [180, 64] },
+    { "id": "mvp-builders", "type": "external", "label": "MVP Builders", "sublabel": "Lovable / Base44", "pos": [260, 80], "size": [190, 64] },
+    { "id": "t3code", "type": "external", "label": "T3 Code", "sublabel": "Agent control plane", "pos": [500, 80], "size": [180, 64] },
+    { "id": "agent-providers", "type": "external", "label": "Coding Agents", "sublabel": "Codex / Claude / Muse", "pos": [740, 80], "size": [180, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "AI Desk product boundary", "wraps": ["ai-desk-ui", "ai-desk-api", "project-memory"], "pad": 28 }
+  ],
+  "connections": [
+    { "id": "user-to-ui", "from": "user", "to": "ai-desk-ui", "variant": "emphasis" },
+    { "id": "ui-to-core", "from": "ai-desk-ui", "to": "ai-desk-api", "label": "project actions", "labelDy": -30 },
+    { "id": "core-to-memory", "from": "ai-desk-api", "to": "project-memory", "label": "read/write context", "labelDy": -30 },
+    { "id": "memory-to-github", "from": "project-memory", "to": "github", "label": "approved artifacts", "variant": "dashed", "labelDy": -30 },
+    { "id": "ui-to-builders", "from": "ai-desk-ui", "to": "mvp-builders", "label": "prototype brief", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelDy": -58 },
+    { "id": "core-to-t3", "from": "ai-desk-api", "to": "t3code", "label": "coding handoff", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelDy": -58 },
+    { "id": "t3-to-agents", "from": "t3code", "to": "agent-providers", "label": "agent execution", "variant": "dashed", "labelDy": -26 }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "MVP path", "items": ["Capture an idea in AI Desk", "Prototype the UI in Lovable or Base44", "Review the result, then preserve code in GitHub"] },
+    { "dot": "emerald", "title": "Development path", "items": ["GitHub becomes the source of truth after handoff", "T3 Code controls coding-agent execution", "Provider-specific details stay behind adapters"] },
+    { "dot": "rose", "title": "Approval boundary", "items": ["External writes, deploys, and connector changes require confirmation", "Database and hosting choices remain open until the plan gate"] }
+  ]
+}
